@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Evaluate Student</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>Evaluate {{ booking.student_name }}</h2>
+        <p>Examination: {{ booking.exam_name }}</p>
+        <a href="{{ url_for('evaluate_students') }}">Back</a>
+    </div>
+
+    <hr>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <h3 style="text-align: center;"><u>Rubric Criteria</u></h3>
+
+        <table border="1" cellpadding="10" align="center">
+
+            <tr>
+                <th>Criteria Name</th>
+                <th>Description</th>
+                <th>Maximum Marks</th>
+                <th>Marks Awarded</th>
+                <th>Remarks</th>
+            </tr>
+
+            {% for rubric in rubrics %}
+
+            <tr>
+                <td>{{ rubric.criteria_name }}</td>
+
+                <td>{{ rubric.description }}</td>
+
+                <td>{{ rubric.max_marks }}</td>
+
+                <td>
+                    <input type="number"
+                           name="marks_{{ rubric.rubric_id }}"
+                           min="0"
+                           max="{{ rubric.max_marks }}"
+                           step="0.01"
+                           required>
+                </td>
+
+                <td>
+                    <input type="text"
+                           name="remarks_{{ rubric.rubric_id }}">
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <br>
+        
+
+        <table cellpadding="10" align="center">
+
+            <tr>
+                <td><label>Overall Remarks:</label></td>
+                <td>
+                    <textarea name="overall_remarks"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Submit Evaluation</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>

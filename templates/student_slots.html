@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Available Slots - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+
+        <h2>Available Slots</h2>
+        <a href="{{ url_for('student_examinations') }}">Back to Examinations</a> 
+        <HR>
+            
+        <h3>{{ exam.exam_name }}</h3>
+
+        {% if existing_booking %}
+            <p>You already have a booking for this examination.</p>
+        {% endif %}
+
+        <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+            <thead>
+                <tr>
+                    <th>Examiner</th>
+                    <th>Date</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Capacity</th>
+                    <th>Booked</th>
+                    <th>Available</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for slot in slots %}
+                    <tr>
+                        <td>{{ slot.examiner_name }}</td>
+                        <td>{{ slot.slot_date }}</td>
+                        <td>{{ slot.start_time }}</td>
+                        <td>{{ slot.end_time }}</td>
+                        <td>{{ slot.capacity }}</td>
+                        <td>{{ slot.booked_count }}</td>
+                        <td>{{ slot.capacity - slot.booked_count }}</td>
+
+                        <td>
+                            {% if not existing_booking %}
+                                <form method="POST"
+                                      action="{{ url_for('book_slot', slot_id=slot.slot_id) }}">
+                                    <button type="submit">Book Slot</button>
+                                </form>
+                            {% else %}
+                                Already Booked
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8">No available slots at the moment.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

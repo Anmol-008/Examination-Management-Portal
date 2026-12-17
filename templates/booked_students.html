@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booked Students</title>
+</head>
+<body>
+
+    <div style="text-align: center;"><h2>Students Booked in My Slots</h2>
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+<hr>
+
+<table border="1" cellpadding="8" align="center">
+    <tr>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Examination</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Status</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.student_name }}</td>
+        <td>{{ booking.email }}</td>
+        <td>{{ booking.exam_name }}</td>
+        <td>{{ booking.slot_date }}</td>
+        <td>{{ booking.start_time }}</td>
+        <td>{{ booking.end_time }}</td>
+        <td>{{ booking.status }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="7">No students have booked your slots.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

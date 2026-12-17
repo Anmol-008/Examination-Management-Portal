@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assigned Examinations - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+
+        <h2>My Assigned Examinations</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        
+        <hr>
+
+        <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Examination</th>
+                    <th>Type</th>
+                    <th>Duration</th>
+                    <th>Maximum Marks</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for exam in examinations %}
+                    <tr>
+                        <td>{{ exam.course_code }}</td>
+                        <td>{{ exam.exam_name }}</td>
+                        <td>{{ exam.exam_type }}</td>
+                        <td>{{ exam.duration }} minutes</td>
+                        <td>{{ exam.max_marks }}</td>
+                        <td>{{ exam.status }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">
+                            No examinations assigned to you yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

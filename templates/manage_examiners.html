@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Examiners</title>
+</head>
+<body>
+
+
+    <center>
+        <h2>Manage Examiners</h2>
+        <p>Total Examiners: {{ examiners|length }}</p>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </center>
+
+    <hr>
+    
+    {% if examiners %}
+    <table border="1" cellpadding="10" cellspacing="0" align="center">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Qualification</th>
+            <th>Status</th>
+            <th>Account</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for examiner in examiners %}
+        <tr>
+            <td>{{ examiner.user_id }}</td>
+            <td>{{ examiner.name }}</td>
+            <td>{{ examiner.email }}</td>
+            <td>{{ examiner.phone }}</td>
+            <td>{{ examiner.department }}</td>
+            <td>{{ examiner.qualification }}</td>
+            <td>{{ examiner.approval_status }}</td>
+
+            <td>
+                {% if examiner.is_active == 1 %}
+                    Active
+                {% else %}
+                    Inactive
+                {% endif %}
+            </td>
+
+            <td>
+                <form method="POST" action="{{ url_for('manage_examiners') }}">
+                    <input type="hidden" name="examiner_id"
+                           value="{{ examiner.user_id }}">
+                    <input type="hidden" name="action" value="approve">
+                    <button type="submit">Approve</button>
+                </form>
+
+                <form method="POST" action="{{ url_for('manage_examiners') }}">
+                    <input type="hidden" name="examiner_id"
+                           value="{{ examiner.user_id }}">
+                    <input type="hidden" name="action" value="reject">
+                    <button type="submit">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+        <center>
+            <p>No examiners have registered yet.</p>
+        </center>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Examination Slot - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>Manage Examination Slot</h2>
+        <a href="{{ url_for('view_slots_bookings') }}">Back to Slots</a>
+    </div>
+
+    <hr>
+
+    <h3><u>{{ slot.exam_name }}</u></h3>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><label>Slot Date:</label></td>
+                <td>
+                    <input type="date" name="slot_date"
+                           value="{{ slot.slot_date }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Start Time:</label></td>
+                <td>
+                    <input type="time" name="start_time"
+                           value="{{ slot.start_time }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>End Time:</label></td>
+                <td>
+                    <input type="time" name="end_time"
+                           value="{{ slot.end_time }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Assign Examiner:</label></td>
+                <td>
+                    <select name="examiner_id" required>
+
+                        {% for examiner in examiners %}
+                        <option value="{{ examiner.user_id }}"
+                            {% if examiner.user_id == slot.examiner_id %}selected{% endif %}>
+                            {{ examiner.name }} ({{ examiner.email }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Save Changes</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>

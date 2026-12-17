@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+    
+<head>
+    <title>Evaluate Students</title>
+</head>
+<body>
+<div style="text-align: center;">
+<h2>Students to Evaluate</h2>
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+<hr>
+
+<table border="1" cellpadding="8" align="center">
+    <tr>
+        <th>Student</th>
+        <th>Examination</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.student_name }}</td>
+        <td>{{ booking.exam_name }}</td>
+        <td>{{ booking.slot_date }}</td>
+        <td>
+            <a href="{{ url_for('evaluate_student', booking_id=booking.booking_id) }}">
+                Evaluate
+            </a>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="4">No students available for evaluation.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

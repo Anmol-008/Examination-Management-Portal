@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+
+        <h2>My Profile</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <hr>
+
+        <table border="1" cellpadding="10" cellspacing="0" align="center">
+
+            <tr>
+                <th>Student ID</th>
+                <td>{{ student.user_id }}</td>
+            </tr>
+
+            <tr>
+                <th>Name</th>
+                <td>{{ student.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>{{ student.email }}</td>
+            </tr>
+
+            <tr>
+                <th>Role</th>
+                <td>{{ student.role }}</td>
+            </tr>
+
+            <tr>
+                <th>Account Status</th>
+                <td>
+                    {% if student.is_active == 1 %}
+                        Active
+                    {% else %}
+                        Inactive
+                    {% endif %}
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

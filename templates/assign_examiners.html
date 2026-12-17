@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Assign Examiners</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>Assign Examinations to Examiners</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <hr>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <h3>New Assignment</h3>
+
+    <form method="POST">
+
+        <input type="hidden" name="action" value="assign">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><label>Approved Examiner:</label></td>
+                <td>
+                    <select name="examiner_id" required>
+                        <option value="">Select Examiner</option>
+
+                        {% for examiner in examiners %}
+                        <option value="{{ examiner.user_id }}">
+                            {{ examiner.name }} ({{ examiner.email }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Examination:</label></td>
+                <td>
+                    <select name="examination_id" required>
+                        <option value="">Select Examination</option>
+
+                        {% for exam in examinations %}
+                        <option value="{{ exam.examination_id }}">
+                            {{ exam.exam_name }} ({{ exam.course_code }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Assign Examination</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+    <hr>
+
+    <h3>Existing Assignments</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Examiner</th>
+            <th>Examination</th>
+            <th>Action</th>
+        </tr>
+
+        {% for assignment in assignments %}
+
+        <tr>
+            <td>{{ assignment.examiner_name }}</td>
+            <td>{{ assignment.exam_name }}</td>
+            <td>
+                <form method="POST">
+
+                    <input type="hidden" name="action" value="remove">
+
+                    <input type="hidden" name="assignment_id"
+                           value="{{ assignment.assignment_id }}">
+
+                    <button type="submit">Remove</button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="3">No assignments yet.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

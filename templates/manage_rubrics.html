@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Rubrics - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>Rubric Management</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <hr>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <h3><u>Add Rubric Criteria</u></h3>
+
+    <form method="POST">
+
+        <input type="hidden" name="action" value="add">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><label>Examination:</label></td>
+                <td>
+                    <select name="examination_id" required>
+                        <option value="">Select Examination</option>
+
+                        {% for exam in examinations %}
+                        <option value="{{ exam.examination_id }}">
+                            {{ exam.exam_name }} ({{ exam.course_code }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Criteria Name:</label></td>
+                <td><input type="text" name="criteria_name" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Description:</label></td>
+                <td><textarea name="description"></textarea></td>
+            </tr>
+
+            <tr>
+                <td><label>Maximum Marks:</label></td>
+                <td><input type="number" name="max_marks" min="1" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Weightage (%):</label></td>
+                <td><input type="number" name="weightage" min="0" max="100" required></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Add Criteria</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+    <hr>
+
+    <div style="text-align: center;">
+        <h3>Existing Rubrics</h3>
+    </div>
+
+    <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+        <thead>
+            <tr>
+                <th>Examination</th>
+                <th>Criteria</th>
+                <th>Description</th>
+                <th>Maximum Marks</th>
+                <th>Weightage</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for rubric in rubrics %}
+
+            <tr>
+                <td>{{ rubric.exam_name }}</td>
+                <td>{{ rubric.criteria_name }}</td>
+                <td>{{ rubric.description or '-' }}</td>
+                <td>{{ rubric.max_marks }}</td>
+                <td>{{ rubric.weightage }}%</td>
+
+                <td>
+                    <form method="POST">
+
+                        <input type="hidden" name="action" value="delete">
+
+                        <input type="hidden" name="rubric_id"
+                               value="{{ rubric.rubric_id }}">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">No rubric criteria added yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>

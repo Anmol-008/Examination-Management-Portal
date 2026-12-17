@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Slot</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>Edit Examination Slot</h2>
+        <a href="{{ url_for('examiner_slots') }}">Back to My Slots</a>
+    </div>
+
+    <hr>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><label>Date:</label></td>
+                <td>
+                    <input type="date" name="slot_date"
+                           value="{{ slot.slot_date }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Start Time:</label></td>
+                <td>
+                    <input type="time" name="start_time"
+                           value="{{ slot.start_time }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>End Time:</label></td>
+                <td>
+                    <input type="time" name="end_time"
+                           value="{{ slot.end_time }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Capacity:</label></td>
+                <td>
+                    <input type="number" name="capacity" min="1"
+                           value="{{ slot.capacity }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Update Slot</button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>

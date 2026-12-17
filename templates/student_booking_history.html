@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Booking History - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+
+        <h2>My Booking History</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        <hr>
+
+        <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Examination</th>
+                    <th>Slot Date</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Booking Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.course_code }}</td>
+                        <td>{{ booking.exam_name }}</td>
+                        <td>{{ booking.slot_date }}</td>
+                        <td>{{ booking.start_time }}</td>
+                        <td>{{ booking.end_time }}</td>
+                        <td>{{ booking.booking_date }}</td>
+                        <td>{{ booking.status }}</td>
+
+                        <td>
+                            {% if booking.status == 'Booked' %}
+                                <form method="POST"
+                                      action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}">
+                                    <button type="submit">Cancel Booking</button>
+                                </form>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8">No booking history found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

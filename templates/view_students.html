@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <title>View Students - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: right;">
+        
+
+    <div style="text-align: center;">
+
+        <h2>Registered Students</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        
+        <hr>
+
+        <form method="GET">
+            <input type="text" name="search"
+                   placeholder="Search by name or email"
+                   value="{{ search }}">
+            <button type="submit">Search</button>
+            <a href="{{ url_for('view_students') }}">Clear</a>
+        </form>
+
+        <br>
+
+        <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Account Status</th>
+                    <th>Active Bookings</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.user_id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+
+                        <td>
+                            {% if student.is_active == 1 %}
+                                Active
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </td>
+
+                        <td>{{ student.total_bookings }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">No students found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

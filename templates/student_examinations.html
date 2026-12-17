@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Examinations - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+
+        <h2>Available Examinations</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <hr>
+        
+
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search examinations or courses" value="{{ search }}">
+            
+            <button type="submit">Search</button>
+            
+            <a href="{{ url_for('student_examinations') }}">Clear</a>
+        </form>
+
+        <br>
+
+        <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Examination</th>
+                    <th>Exam Type</th>
+                    <th>Duration</th>
+                    <th>Maximum Marks</th>
+                    <th>Booking Start</th>
+                    <th>Booking End</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for exam in examinations %}
+                    <tr>
+                        <td>{{ exam.course_code }}</td>
+                        <td>{{ exam.course_name }}</td>
+                        <td>{{ exam.exam_name }}</td>
+                        <td>{{ exam.exam_type }}</td>
+                        <td>{{ exam.duration }} minutes</td>
+                        <td>{{ exam.max_marks }}</td>
+                        <td>{{ exam.booking_start }}</td>
+                        <td>{{ exam.booking_end }}</td>
+                        <td> <a href="{{ url_for('student_slots', examination_id=exam.examination_id) }}">
+                                View Slots </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="9">No examinations available.</td>
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

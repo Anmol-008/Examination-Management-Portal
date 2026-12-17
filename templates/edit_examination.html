@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Examination - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>Edit Examination</h2>
+        <a href="{{ url_for('manage_examinations') }}">Back to Examinations</a>
+    </div>
+
+    <hr>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><label>Course:</label></td>
+                <td>
+                    <select name="course_id" required>
+
+                        {% for course in courses %}
+                        <option value="{{ course.course_id }}"
+                            {% if course.course_id == exam.course_id %}selected{% endif %}>
+                            {{ course.course_code }} - {{ course.course_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Examination Name:</label></td>
+                <td>
+                    <input type="text" name="exam_name"
+                           value="{{ exam.exam_name }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Exam Type:</label></td>
+                <td>
+                    <input type="text" name="exam_type"
+                           value="{{ exam.exam_type }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Duration (minutes):</label></td>
+                <td>
+                    <input type="number" name="duration"
+                           value="{{ exam.duration }}" min="1" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Maximum Marks:</label></td>
+                <td>
+                    <input type="number" name="max_marks"
+                           value="{{ exam.max_marks }}" min="1" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Description:</label></td>
+                <td>
+                    <textarea name="description">{{ exam.description or '' }}</textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <h4><u>Slot Creation Period</u></h4>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Start:</label></td>
+                <td>
+                    <input type="datetime-local" name="slot_creation_start"
+                           value="{{ exam.slot_creation_start }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>End:</label></td>
+                <td>
+                    <input type="datetime-local" name="slot_creation_end"
+                           value="{{ exam.slot_creation_end }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <h4><u>Student Booking Period</u></h4>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>Start:</label></td>
+                <td>
+                    <input type="datetime-local" name="booking_start"
+                           value="{{ exam.booking_start }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td><label>End:</label></td>
+                <td>
+                    <input type="datetime-local" name="booking_end"
+                           value="{{ exam.booking_end }}" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <button type="submit">Save Changes</button>
+                </td>
+                <td>
+                    <a href="{{ url_for('manage_examinations') }}">Cancel</a>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>

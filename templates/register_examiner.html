@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examiner Registration</title>
+</head>
+
+<body>
+
+    <h2>Examiner Registration</h2>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <table cellpadding="10">
+
+            <tr>
+                <td><label>Name:</label></td>
+                <td><input type="text" name="name" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Email:</label></td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Password:</label></td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Phone:</label></td>
+                <td><input type="text" name="phone" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Department:</label></td>
+                <td><input type="text" name="department" required></td>
+            </tr>
+
+            <tr>
+                <td><label>Qualification:</label></td>
+                <td><input type="text" name="qualification" required></td>
+            </tr>
+
+            <tr>
+                <td><button type="submit">Register</button></td>
+                <td><button><a href="{{ url_for('login') }}">Back</a></td></button>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>

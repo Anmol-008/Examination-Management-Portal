@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Results - EMP</title>
+</head>
+
+<body>
+
+    <div style="text-align: center;">
+        <h2>My Results and Feedback</h2>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <hr>
+
+    {% for result in results %}
+
+        <h3 style="text-align: center;"><u>{{ result.evaluation.exam_name }}</u></h3>
+
+        <table cellpadding="10" align="center">
+
+            <tr>
+                <td><strong>Course:</strong></td>
+                <td>
+                    {{ result.evaluation.course_code }} -
+                    {{ result.evaluation.course_name }}
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Total Marks:</strong></td>
+                <td>
+                    {{ result.evaluation.total_marks }}
+                    / {{ result.evaluation.max_marks }}
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Evaluation Date:</strong></td>
+                <td>{{ result.evaluation.evaluated_at }}</td>
+            </tr>
+
+            <tr>
+                <td><strong>Overall Feedback:</strong></td>
+                <td>
+                    {{ result.evaluation.remarks or 'No overall remarks provided.' }}
+                </td>
+            </tr>
+
+        </table>
+
+        <h4 style="text-align: center;"><u>Rubric-wise Marks and Feedback</u></h4>
+
+        <table border="1" cellpadding="8" cellspacing="0" align="center">
+
+            <thead>
+                <tr>
+                    <th>Criteria</th>
+                    <th>Maximum Marks</th>
+                    <th>Marks Awarded</th>
+                    <th>Feedback</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for detail in result.details %}
+
+                <tr>
+                    <td>{{ detail.criteria_name }}</td>
+                    <td>{{ detail.max_marks }}</td>
+                    <td>{{ detail.marks_awarded }}</td>
+                    <td>{{ detail.remarks or '-' }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">No rubric details available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <br>
+        <hr>
+
+    {% else %}
+
+        <p>No results are available yet.</p>
+
+    {% endfor %}
+
+</body>
+</html>

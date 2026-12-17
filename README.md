@@ -172,11 +172,6 @@ http://127.0.0.1:5000/
 - Role-based access checks restrict access to application features.
 - SQLite foreign-key constraints maintain database relationships.
 
-## 9. Version Control
-
-The project is maintained using Git and hosted in a private GitHub repository.
-
-Repository: https://github.com/23f3000166/examination-management-portal
 
 ---
 

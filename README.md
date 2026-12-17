@@ -181,6 +181,5 @@ Repository: https://github.com/23f3000166/examination-management-portal
 ---
 
 **Project:** Examination Management Portal  
-**Course:** Modern Application Development - I  
 **Database:** SQLite  
 **Framework:** Flask
